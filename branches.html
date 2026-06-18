@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUVORIA | our branches</title>
+    <!-- Font Awesome (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== RESET & GLOBAL (same palette as main site) ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
+        body { background-color: #F8F5F0; color: #2B2B2B; line-height: 1.6; }
+        h1, h2, h3 { font-weight: 300; letter-spacing: 0.5px; }
+        h2 { font-size: 2.5rem; margin-bottom: 2rem; border-left: 6px solid #C6A75E; padding-left: 1.5rem; }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+        .btn {
+            display: inline-block; background: #C6A75E; color: #0B1C2D; padding: 0.9rem 2.2rem;
+            font-weight: 600; border: none; cursor: pointer; transition: all 0.3s; letter-spacing: 1px;
+            border-radius: 4px; box-shadow: 0 4px 12px rgba(198,167,94,0.3);
+        }
+        .btn:hover { background: #E0C27A; transform: translateY(-2px); box-shadow: 0 12px 24px rgba(198,167,94,0.4); }
+        .section-padding { padding: 5rem 0; }
+        .text-gold { color: #C6A75E; }
+        
+        /* ===== NAVBAR (same as homepage) ===== */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; background: #0B1C2D; color: #F8F5F0;
+            padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: all 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .navbar.sticky { padding: 0.5rem 2rem; background: rgba(11,28,45,0.98); backdrop-filter: blur(4px); }
+        .logo { font-size: 2rem; font-weight: 300; letter-spacing: 4px; }
+        .logo span { color: #C6A75E; font-weight: 500; }
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-links a { font-size: 1rem; font-weight: 400; transition: color 0.2s; }
+        .nav-links a:hover { color: #C6A75E; }
+        .nav-links .active { color: #C6A75E; border-bottom: 2px solid #C6A75E; }
+        .hamburger { display: none; font-size: 2rem; cursor: pointer; color: #C6A75E; }
+.btn-small { background: #0B1C2D; color: #F8F5F0; padding: 0.5rem 1.5rem; border-radius: 40px; font-weight: 500; transition: 0.2s; display: inline-block; }
+        .btn-small:hover { background: #C6A75E; color: #0B1C2D; }
+        /* ===== PAGE HEADER ===== */
+        .page-header {
+            margin-top: 80px;
+            background: linear-gradient(rgba(11,28,45,0.85), rgba(11,28,45,0.85)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #F8F5F0;
+        }
+        .page-header h1 { font-size: 4rem; font-weight: 300; }
+        .page-header h1 span { color: #C6A75E; font-weight: 400; }
+        
+        /* ===== BRANCHES GRID ===== */
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .branch-card {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s forwards;
+        }
+        
+        .branch-card:nth-child(1) { animation-delay: 0.1s; }
+        .branch-card:nth-child(2) { animation-delay: 0.3s; }
+        .branch-card:nth-child(3) { animation-delay: 0.5s; }
+        .branch-card:nth-child(4) { animation-delay: 0.7s; }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .branch-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(198,167,94,0.2);
+        }
+        
+        .branch-image {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .branch-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .branch-card:hover .branch-image img {
+            transform: scale(1.1);
+        }
+        
+        .branch-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+        }
+        
+        .branch-info {
+            padding: 2.5rem;
+        }
+        
+        .branch-info h3 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: #0B1C2D;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .branch-info h3 i {
+            color: #C6A75E;
+            font-size: 1.8rem;
+        }
+        
+        .branch-location {
+            color: #C6A75E;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .branch-location i {
+            font-size: 1rem;
+        }
+        
+        .branch-description {
+            margin-bottom: 2rem;
+            color: #4a4a4a;
+            line-height: 1.8;
+        }
+        
+        .amenities-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0B1C2D;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .amenities-title i {
+            color: #C6A75E;
+        }
+        
+        .branch-amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .branch-amenities li {
+            list-style: none;
+            background: #F8F5F0;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            color: #0B1C2D;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+        
+        .branch-amenities li i {
+            color: #C6A75E;
+            font-size: 1rem;
+        }
+        
+        .branch-amenities li:hover {
+            background: #C6A75E;
+            color: #0B1C2D;
+        }
+        
+        .branch-amenities li:hover i {
+            color: #0B1C2D;
+        }
+        
+        .branch-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(198,167,94,0.2);
+        }
+        
+        .room-count {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+        }
+        
+        .room-count i {
+            color: #C6A75E;
+        }
+        
+        .view-rooms-btn {
+            background: #0B1C2D;
+            color: #F8F5F0;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .view-rooms-btn:hover {
+            background: #C6A75E;
+            color: #0B1C2D;
+            transform: translateX(5px);
+        }
+        
+        .view-rooms-btn i {
+            font-size: 0.9rem;
+            transition: transform 0.3s;
+        }
+        
+        .view-rooms-btn:hover i {
+            transform: translateX(3px);
+        }
+        
+        /* ===== COMPARE SECTION ===== */
+        .compare-section {
+            background: white;
+            border-radius: 40px;
+            padding: 4rem;
+            margin: 5rem 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+        }
+        
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .compare-item {
+            text-align: center;
+        }
+        
+        .compare-item h4 {
+            font-size: 1.3rem;
+            color: #0B1C2D;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #C6A75E;
+            padding-bottom: 0.5rem;
+        }
+        
+        .compare-item ul {
+            list-style: none;
+        }
+        
+        .compare-item li {
+            padding: 0.5rem 0;
+            color: #4a4a4a;
+        }
+        
+        .compare-item li i {
+            color: #C6A75E;
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        /* ===== BRANCH HIGHLIGHTS ===== */
+        .highlights-section {
+            background: #0B1C2D;
+            color: #F8F5F0;
+            border-radius: 40px;
+            padding: 4rem;
+            margin: 5rem 0;
+        }
+        
+        .highlights-section h2 {
+            color: #F8F5F0;
+            border-left-color: #C6A75E;
+        }
+        
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .highlight-card {
+            text-align: center;
+        }
+        
+        .highlight-card i {
+            font-size: 3rem;
+            color: #C6A75E;
+            margin-bottom: 1.5rem;
+        }
+        
+        .highlight-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: #0B1C2D;
+            color: #F8F5F0;
+            padding: 4rem 0 2rem;
+            margin-top: 5rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+            gap: 3rem;
+        }
+        
+        .footer-grid a {
+            display: block;
+            margin: 0.5rem 0;
+            color: #ccc;
+            transition: 0.2s;
+        }
+        
+        .footer-grid a:hover {
+            color: #C6A75E;
+        }
+        
+        .social i {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: #C6A75E;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            color: #888;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #0B1C2D;
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+            .nav-links.active { display: flex; }
+            .hamburger { display: block; }
+            
+            .branches-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .compare-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .highlights-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .compare-section,
+            .highlights-section {
+                padding: 2rem;
+            }
+            
+            .page-header h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .container { padding: 0 1rem; }
+            h2 { font-size: 2rem; }
+            
+            .compare-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .branch-info h3 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: #F8F5F0;
+            padding: 3rem;
+            border-radius: 40px;
+            max-width: 500px;
+            width: 90%;
+            border-left: 12px solid #C6A75E;
+            animation: modalSlideIn 0.4s;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .modal-content h2 {
+            border-left: none;
+            padding-left: 0;
+            margin-bottom: 1.5rem;
+            color: #0B1C2D;
+        }
+        
+        .modal-content p {
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">NUVORIA<span>.</span></div>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="branches.html" class="active">Branches</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+            <a href="booking.html" class="btn-small" style="background:#C6A75E; color:#0B1C2D;">Book now</a>
+        </div>
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>our <span>branches</span></h1>
+            <p style="font-size: 1.3rem; margin-top: 1rem;">exclusive locations across the globe</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Branches Grid Section -->
+        <section class="section-padding">
+            <h2>discover <span class="text-gold">nuvoria</span> worldwide</h2>
+            
+            <div class="branches-grid" id="branchesGrid">
+                <!-- Branch 1 - Geneva -->
+                <div class="branch-card" data-branch="geneva">
+                    <div class="branch-image">
+                        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800" alt="NUVORIA Geneva">
+                    </div>
+                    <div class="branch-info">
+                        <h3><i class="fas fa-crown"></i> Geneva</h3>
+                        <div class="branch-location">
+                            <i class="fas fa-map-marker-alt"></i> Lake Geneva, Switzerland
+                        </div>
+                        <p class="branch-description">
+                            Perched on the shores of Lake Geneva, our flagship property offers breathtaking alpine views and timeless elegance. The architecture blends classic Swiss sophistication with contemporary luxury.
+                        </p>
+                        <div class="amenities-title">
+                            <i class="fas fa-concierge-bell"></i> signature amenities
+                        </div>
+                        <ul class="branch-amenities">
+                            <li><i class="fas fa-wifi"></i> High-speed WiFi</li>
+                            <li><i class="fas fa-spa"></i> Private Spa</li>
+                            <li><i class="fas fa-dumbbell"></i> Fitness Pavilion</li>
+                            <li><i class="fas fa-swimmer"></i> Infinity Pool</li>
+                            <li><i class="fas fa-glass-cheers"></i> Rooftop Bar</li>
+                            <li><i class="fas fa-car"></i> Rolls-Royce fleet</li>
+                        </ul>
+                        <div class="branch-footer">
+                            <span class="room-count"><i class="fas fa-door-open"></i> 86 rooms & suites</span>
+                            <a href="#" class="view-rooms-btn" onclick="showBranchRooms('geneva'); return false;">
+                                view rooms <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Branch 2 - Kyoto -->
+                <div class="branch-card" data-branch="kyoto">
+                    <div class="branch-image">
+                        <img src="https://images.unsplash.com/photo-1625244724120-1fd1d34d00f6?w=800" alt="NUVORIA Kyoto">
+                    </div>
+                    <div class="branch-info">
+                        <h3><i class="fas fa-leaf"></i> Kyoto</h3>
+                        <div class="branch-location">
+                            <i class="fas fa-map-marker-alt"></i> Higashiyama, Kyoto, Japan
+                        </div>
+                        <p class="branch-description">
+                            Nestled in the historic Higashiyama district, our Kyoto branch offers an authentic Japanese experience with modern luxury. Traditional architecture meets minimalist design in a serene garden setting.
+                        </p>
+                        <div class="amenities-title">
+                            <i class="fas fa-concierge-bell"></i> signature amenities
+                        </div>
+                        <ul class="branch-amenities">
+                            <li><i class="fas fa-hot-tub"></i> Natural Onsen</li>
+                            <li><i class="fas fa-leaf"></i> Zen Garden</li>
+                            <li><i class="fas fa-sushi"></i> Kaiseki Dining</li>
+                            <li><i class="fas fa-book"></i> Tea Ceremony</li>
+                            <li><i class="fas fa-bath"></i> Ofuro Baths</li>
+                            <li><i class="fas fa-bamboo"></i> Bamboo Forest views</li>
+                        </ul>
+                        <div class="branch-footer">
+                            <span class="room-count"><i class="fas fa-door-open"></i> 54 rooms & suites</span>
+                            <a href="#" class="view-rooms-btn" onclick="showBranchRooms('kyoto'); return false;">
+                                view rooms <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Branch 3 - Aspen -->
+                <div class="branch-card" data-branch="aspen">
+                    <div class="branch-image">
+                        <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800" alt="NUVORIA Aspen">
+                    </div>
+                    <div class="branch-info">
+                        <h3><i class="fas fa-mountain"></i> Aspen</h3>
+                        <div class="branch-location">
+                            <i class="fas fa-map-marker-alt"></i> Aspen Mountain, Colorado
+                        </div>
+                        <p class="branch-description">
+                            A luxurious alpine retreat with direct ski-in/ski-out access. Our Aspen property combines rustic charm with contemporary elegance, offering the ultimate mountain getaway.
+                        </p>
+                        <div class="amenities-title">
+                            <i class="fas fa-concierge-bell"></i> signature amenities
+                        </div>
+                        <ul class="branch-amenities">
+                            <li><i class="fas fa-fire"></i> Grand Fireplace</li>
+                            <li><i class="fas fa-skiing"></i> Ski Concierge</li>
+                            <li><i class="fas fa-wine-glass-alt"></i> Wine Cellar</li>
+                            <li><i class="fas fa-hot-tub"></i> Outdoor Hot Springs</li>
+                            <li><i class="fas fa-hiking"></i> Guided Hikes</li>
+                            <li><i class="fas fa-campground"></i> Winter sleigh rides</li>
+                        </ul>
+                        <div class="branch-footer">
+                            <span class="room-count"><i class="fas fa-door-open"></i> 72 rooms & suites</span>
+                            <a href="#" class="view-rooms-btn" onclick="showBranchRooms('aspen'); return false;">
+                                view rooms <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Branch 4 - Dubai (extra branch) -->
+                <div class="branch-card" data-branch="dubai">
+                    <div class="branch-image">
+                        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800" alt="NUVORIA Dubai">
+                    </div>
+                    <div class="branch-info">
+                        <h3><i class="fas fa-star"></i> Dubai</h3>
+                        <div class="branch-location">
+                            <i class="fas fa-map-marker-alt"></i> Palm Jumeirah, UAE
+                        </div>
+                        <p class="branch-description">
+                            Ultra-modern luxury on the iconic Palm Jumeirah. With panoramic ocean views and unparalleled service, our Dubai property redefines contemporary elegance.
+                        </p>
+                        <div class="amenities-title">
+                            <i class="fas fa-concierge-bell"></i> signature amenities
+                        </div>
+                        <ul class="branch-amenities">
+                            <li><i class="fas fa-swimmer"></i> Private Beach</li>
+                            <li><i class="fas fa-umbrella-beach"></i> Infinity Pools</li>
+                            <li><i class="fas fa-cocktail"></i> Sky Lounge</li>
+                            <li><i class="fas fa-water"></i> Underwater Suites</li>
+                            <li><i class="fas fa-ship"></i> Yacht Charters</li>
+                            <li><i class="fas fa-store"></i> Designer Boutiques</li>
+                        </ul>
+                        <div class="branch-footer">
+                            <span class="room-count"><i class="fas fa-door-open"></i> 120 rooms & suites</span>
+                            <a href="#" class="view-rooms-btn" onclick="showBranchRooms('dubai'); return false;">
+                                view rooms <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Branch Comparison Section -->
+        <section class="compare-section">
+            <h2>compare <span class="text-gold">experiences</span></h2>
+            <div class="compare-grid">
+                <div class="compare-item">
+                    <h4>Geneva</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Lake view suites</li>
+                        <li><i class="fas fa-check"></i> Michelin-starred</li>
+                        <li><i class="fas fa-check"></i> Business hub</li>
+                        <li><i class="fas fa-check"></i> Spa by La Mer</li>
+                    </ul>
+                </div>
+                <div class="compare-item">
+                    <h4>Kyoto</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Garden view</li>
+                        <li><i class="fas fa-check"></i> Kaiseki cuisine</li>
+                        <li><i class="fas fa-check"></i> Meditation rooms</li>
+                        <li><i class="fas fa-check"></i> Traditional onsen</li>
+                    </ul>
+                </div>
+                <div class="compare-item">
+                    <h4>Aspen</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Mountain view</li>
+                        <li><i class="fas fa-check"></i> Ski-in/out</li>
+                        <li><i class="fas fa-check"></i> Heated pools</li>
+                        <li><i class="fas fa-check"></i> Adventure concierge</li>
+                    </ul>
+                </div>
+                <div class="compare-item">
+                    <h4>Dubai</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Ocean view</li>
+                        <li><i class="fas fa-check"></i> Private beach</li>
+                        <li><i class="fas fa-check"></i> Underwater suites</li>
+                        <li><i class="fas fa-check"></i> Yacht marina</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Branch Highlights -->
+        <section class="highlights-section">
+            <h2>branch <span class="text-gold">highlights</span></h2>
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <i class="fas fa-clock"></i>
+                    <h4>24/7 Butler Service</h4>
+                    <p>Dedicated personal butler at every branch, ensuring your every need is anticipated and met.</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-utensils"></i>
+                    <h4>Signature Dining</h4>
+                    <p>Each location features a unique culinary concept by world-renowned chefs.</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-spa"></i>
+                    <h4>Exclusive Spa</h4>
+                    <p>Branch-specific spa treatments using local ingredients and traditions.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>NUVORIA</h4>
+                    <p>since 2025 · timeless luxury</p>
+                </div>
+                <div>
+                    <h4>branches</h4>
+                    <a href="#">Geneva</a>
+                    <a href="#">Kyoto</a>
+                    <a href="#">Aspen</a>
+                    <a href="#">Dubai</a>
+                </div>
+                <div>
+                    <h4>legal</h4>
+                    <a href="#">privacy</a>
+                    <a href="#">terms</a>
+                </div>
+                <div>
+                    <h4>follow</h4>
+                    <div class="social">
+                        <i class="fab fa-instagram"></i>
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">© <span id="currentYear"></span> NUVORIA hotels. all rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- Modal for Room Preview -->
+    <div class="modal" id="branchModal">
+        <div class="modal-content">
+            <h2 id="modalBranchName">Geneva</h2>
+            <p id="modalRoomInfo">Discover our luxurious rooms and suites at this branch.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; margin: 2rem 0;">
+                <div style="text-align: center;">
+                    <i class="fas fa-bed" style="color: #C6A75E; font-size: 2rem;"></i>
+                    <p style="margin-top: 0.5rem;">Deluxe</p>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-couch" style="color: #C6A75E; font-size: 2rem;"></i>
+                    <p style="margin-top: 0.5rem;">Executive</p>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-star" style="color: #C6A75E; font-size: 2rem;"></i>
+                    <p style="margin-top: 0.5rem;">Presidential</p>
+                </div>
+            </div>
+            <p style="text-align: center; margin-bottom: 1.5rem;">Starting from <strong>$490/night</strong></p>
+            <button class="btn" onclick="document.getElementById('branchModal').classList.remove('active')">close</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Sticky navbar
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('sticky', window.scrollY > 20);
+            });
+
+            // Mobile hamburger menu
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            if (hamburger) {
+                hamburger.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                });
+            }
+
+            // Dynamic footer year
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const id = this.getAttribute('href');
+                    if (id === '#') return;
+                    const el = document.querySelector(id);
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            // Close modal when clicking outside
+            const modal = document.getElementById('branchModal');
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        })();
+
+        // Function to show branch rooms (called from view rooms buttons)
+        function showBranchRooms(branch) {
+            const modal = document.getElementById('branchModal');
+            const modalTitle = document.getElementById('modalBranchName');
+            const modalInfo = document.getElementById('modalRoomInfo');
+            
+            const branchInfo = {
+                geneva: {
+                    name: 'NUVORIA Geneva',
+                    info: 'Experience alpine luxury with our Lake Geneva suites. All rooms feature marble bathrooms, private balconies, and butler service.'
+                },
+                kyoto: {
+                    name: 'NUVORIA Kyoto',
+                    info: 'Traditional elegance meets modern comfort. Choose from Garden-view rooms or Executive Suites with private onsen.'
+                },
+                aspen: {
+                    name: 'NUVORIA Aspen',
+                    info: 'Mountain luxury at its finest. Ski-in/ski-out access, fireplaces, and stunning mountain views in every room.'
+                },
+                dubai: {
+                    name: 'NUVORIA Dubai',
+                    info: 'Ultra-modern luxury on Palm Jumeirah. Underwater suites, ocean views, and private beach access.'
+                }
+            };
+            
+            const selected = branchInfo[branch] || branchInfo.geneva;
+            modalTitle.textContent = selected.name;
+            modalInfo.textContent = selected.info;
+            
+            modal.classList.add('active');
+            
+            // Animation for modal content
+            const modalContent = modal.querySelector('.modal-content');
+            modalContent.style.animation = 'none';
+            modalContent.offsetHeight; // trigger reflow
+            modalContent.style.animation = 'modalSlideIn 0.4s';
+        }
+
+        // Add hover effect tracking for branch cards
+        document.querySelectorAll('.branch-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.4s ease';
+            });
+        });
+    </script>
+</body>
+</html>

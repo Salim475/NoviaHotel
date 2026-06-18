@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUVORIA | secure booking</title>
+    <!-- Font Awesome (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== RESET & GLOBAL (Royal Luxury palette) ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
+        body { background-color: #F8F5F0; color: #2B2B2B; line-height: 1.6; }
+        h1, h2, h3, h4 { font-weight: 300; letter-spacing: 0.5px; }
+        h2 { font-size: 2.5rem; margin-bottom: 2rem; border-left: 6px solid #C6A75E; padding-left: 1.5rem; }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+        .btn {
+            display: inline-block; background: #C6A75E; color: #0B1C2D; padding: 1rem 2.5rem;
+            font-weight: 600; border: none; cursor: pointer; transition: all 0.3s; letter-spacing: 1px;
+            border-radius: 50px; box-shadow: 0 4px 12px rgba(198,167,94,0.3);
+        }
+        .btn:hover { background: #E0C27A; transform: translateY(-2px); box-shadow: 0 12px 24px rgba(198,167,94,0.4); }
+        .btn-small {
+            background: #0B1C2D; color: #F8F5F0; padding: 0.7rem 1.8rem; border-radius: 40px;
+            font-weight: 500; transition: all 0.3s; display: inline-block; border: none; cursor: pointer;
+        }
+        .btn-small:hover { background: #C6A75E; color: #0B1C2D; transform: translateX(5px); }
+        .section-padding { padding: 5rem 0; }
+        .text-gold { color: #C6A75E; }
+        
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; background: #0B1C2D; color: #F8F5F0;
+            padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: all 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .navbar.sticky { padding: 0.5rem 2rem; background: rgba(11,28,45,0.98); backdrop-filter: blur(4px); }
+        .logo { font-size: 2rem; font-weight: 300; letter-spacing: 4px; }
+        .logo span { color: #C6A75E; font-weight: 500; }
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-links a { font-size: 1rem; font-weight: 400; transition: color 0.2s; }
+        .nav-links a:hover { color: #C6A75E; }
+        .nav-links .active { color: #C6A75E; border-bottom: 2px solid #C6A75E; }
+        .hamburger { display: none; font-size: 2rem; cursor: pointer; color: #C6A75E; }
+        
+        /* ===== PAGE HEADER ===== */
+        .page-header {
+            margin-top: 80px;
+            background: linear-gradient(rgba(11,28,45,0.85), rgba(11,28,45,0.85)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600');
+            background-size: cover;
+            background-position: center;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #F8F5F0;
+        }
+        .page-header h1 { font-size: 3.5rem; font-weight: 300; animation: fadeInDown 1s; }
+        .page-header h1 span { color: #C6A75E; font-weight: 400; }
+        .page-header p { font-size: 1.2rem; margin-top: 0.5rem; opacity: 0.9; }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* ===== BOOKING CONTAINER ===== */
+        .booking-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+        
+        /* Main Booking Form */
+        .booking-form {
+            background: white;
+            border-radius: 50px;
+            padding: 3rem;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+        }
+        
+        .form-section {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(198,167,94,0.2);
+        }
+        
+        .form-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .form-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #0B1C2D;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .form-section h3 i {
+            color: #C6A75E;
+            font-size: 1.8rem;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #0B1C2D;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #F8F5F0;
+            background: #F8F5F0;
+            border-radius: 30px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            outline: none;
+        }
+        
+        .form-control:focus {
+            border-color: #C6A75E;
+            background: white;
+        }
+        
+        .form-control.error {
+            border-color: #dc3545;
+            background: #fff8f8;
+        }
+        
+        .error-message {
+            color: #dc3545;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            margin-left: 1.5rem;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C6A75E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1.5rem center;
+            background-size: 1.2rem;
+        }
+        
+        /* Room Selection Cards */
+        .room-selection {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .room-option {
+            border: 2px solid #F8F5F0;
+            border-radius: 30px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .room-option:hover {
+            border-color: #C6A75E;
+            background: #fff8f0;
+        }
+        
+        .room-option.selected {
+            border-color: #C6A75E;
+            background: #fff8f0;
+            box-shadow: 0 10px 20px rgba(198,167,94,0.1);
+        }
+        
+        .room-option input[type="radio"] {
+            display: none;
+        }
+        
+        .room-info h4 {
+            font-size: 1.3rem;
+            color: #0B1C2D;
+            margin-bottom: 0.3rem;
+        }
+        
+        .room-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .room-price {
+            font-size: 1.5rem;
+            color: #C6A75E;
+            font-weight: 600;
+        }
+        
+        .room-price span {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 400;
+        }
+        
+        /* Sidebar */
+        .booking-sidebar {
+            background: white;
+            border-radius: 50px;
+            padding: 2.5rem;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .sidebar-header i {
+            font-size: 3rem;
+            color: #C6A75E;
+            margin-bottom: 1rem;
+        }
+        
+        .sidebar-header h3 {
+            font-size: 1.8rem;
+            color: #0B1C2D;
+        }
+        
+        .booking-summary {
+            background: #F8F5F0;
+            border-radius: 30px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(198,167,94,0.2);
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .summary-label {
+            color: #666;
+        }
+        
+        .summary-value {
+            color: #0B1C2D;
+            font-weight: 600;
+        }
+        
+        .total-price {
+            font-size: 2rem;
+            color: #C6A75E;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .total-price span {
+            font-size: 1rem;
+            color: #666;
+        }
+        
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+            color: #28a745;
+            margin: 1.5rem 0;
+        }
+        
+        .secure-badge i {
+            font-size: 1.2rem;
+        }
+        
+        /* Benefits List */
+        .benefits-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+        
+        .benefits-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+        
+        .benefits-list li i {
+            color: #C6A75E;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(11,28,45,0.98);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: #F8F5F0;
+            padding: 4rem;
+            border-radius: 60px;
+            max-width: 600px;
+            width: 90%;
+            border-left: 12px solid #C6A75E;
+            animation: slideUp 0.5s;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-content h2 {
+            border-left: none;
+            padding-left: 0;
+            margin-bottom: 2rem;
+            color: #0B1C2D;
+        }
+        
+        .confirmation-details {
+            background: white;
+            border-radius: 30px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed rgba(198,167,94,0.3);
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .detail-label {
+            color: #666;
+        }
+        
+        .detail-value {
+            color: #0B1C2D;
+            font-weight: 600;
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: #0B1C2D;
+            color: #F8F5F0;
+            padding: 4rem 0 2rem;
+            margin-top: 5rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+            gap: 3rem;
+        }
+        
+        .footer-grid a {
+            display: block;
+            margin: 0.5rem 0;
+            color: #ccc;
+            transition: 0.2s;
+        }
+        
+        .footer-grid a:hover {
+            color: #C6A75E;
+        }
+        
+        .social i {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: #C6A75E;
+            transition: 0.3s;
+        }
+        
+        .social i:hover {
+            transform: translateY(-3px);
+            color: #E0C27A;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            color: #888;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1000px) {
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-sidebar {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #0B1C2D;
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+            .nav-links.active { display: flex; }
+            .hamburger { display: block; }
+            
+            .page-header h1 { font-size: 2.5rem; }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            
+            .booking-form {
+                padding: 2rem;
+            }
+            
+            .modal-content {
+                padding: 2rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .container { padding: 0 1rem; }
+            h2 { font-size: 2rem; }
+            
+            .room-option {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">NUVORIA<span>.</span></div>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="branches.html">Branches</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+            <a href="booking.html" class="active">Book now</a>
+        </div>
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>secure <span>booking</span></h1>
+            <p>complete your reservation in minutes</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="booking-container">
+            <!-- Main Booking Form -->
+            <div class="booking-form">
+                <form id="bookingForm" onsubmit="return validateBooking(event)">
+                    <!-- Personal Information Section -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-user"></i> personal information</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>full name *</label>
+                                <input type="text" class="form-control" id="fullName" placeholder="John Doe">
+                                <div class="error-message" id="nameError">Please enter your full name</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>email address *</label>
+                                <input type="email" class="form-control" id="email" placeholder="john@example.com">
+                                <div class="error-message" id="emailError">Valid email required</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>phone number *</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="+1 234 567 8900">
+                                <div class="error-message" id="phoneError">Valid phone number required</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>country *</label>
+                                <select class="form-control" id="country">
+                                    <option value="">Select country</option>
+                                    <option value="US">United States</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="AU">Australia</option>
+                                    <option value="CH">Switzerland</option>
+                                    <option value="JP">Japan</option>
+                                    <option value="AE">UAE</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <div class="error-message" id="countryError">Please select your country</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Booking Details Section -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-calendar-check"></i> booking details</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>branch *</label>
+                                <select class="form-control" id="branch" onchange="updateSummary()">
+                                    <option value="">Select branch</option>
+                                    <option value="geneva">NUVORIA Geneva</option>
+                                    <option value="kyoto">NUVORIA Kyoto</option>
+                                    <option value="aspen">NUVORIA Aspen</option>
+                                    <option value="dubai">NUVORIA Dubai</option>
+                                </select>
+                                <div class="error-message" id="branchError">Please select a branch</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>room type *</label>
+                                <select class="form-control" id="roomType" onchange="updateSummary()">
+                                    <option value="">Select room</option>
+                                    <option value="standard">Standard Room</option>
+                                    <option value="deluxe">Deluxe Room</option>
+                                    <option value="executive">Executive Suite</option>
+                                    <option value="presidential">Presidential Suite</option>
+                                </select>
+                                <div class="error-message" id="roomError">Please select a room type</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>check-in date *</label>
+                                <input type="date" class="form-control" id="checkin" onchange="updateSummary()">
+                                <div class="error-message" id="checkinError">Please select check-in date</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>check-out date *</label>
+                                <input type="date" class="form-control" id="checkout" onchange="updateSummary()">
+                                <div class="error-message" id="checkoutError">Please select check-out date</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>adults *</label>
+                                <select class="form-control" id="adults" onchange="updateSummary()">
+                                    <option value="1">1 Adult</option>
+                                    <option value="2" selected>2 Adults</option>
+                                    <option value="3">3 Adults</option>
+                                    <option value="4">4 Adults</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>children</label>
+                                <select class="form-control" id="children" onchange="updateSummary()">
+                                    <option value="0">0 Children</option>
+                                    <option value="1">1 Child</option>
+                                    <option value="2">2 Children</option>
+                                    <option value="3">3 Children</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Room Selection Cards (alternative visual) -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-bed"></i> choose your room</h3>
+                        <div class="room-selection">
+                            <label class="room-option" id="roomStandard">
+                                <input type="radio" name="roomRadio" value="standard" onchange="selectRoom('standard')">
+                                <div class="room-info">
+                                    <h4>Standard Room</h4>
+                                    <p>35m² · City view · Marble bathroom</p>
+                                </div>
+                                <div class="room-price">$390 <span>/night</span></div>
+                            </label>
+                            
+                            <label class="room-option" id="roomDeluxe">
+                                <input type="radio" name="roomRadio" value="deluxe" onchange="selectRoom('deluxe')">
+                                <div class="room-info">
+                                    <h4>Deluxe Room</h4>
+                                    <p>45m² · Panoramic view · Rain shower</p>
+                                </div>
+                                <div class="room-price">$590 <span>/night</span></div>
+                            </label>
+                            
+                            <label class="room-option" id="roomExecutive">
+                                <input type="radio" name="roomRadio" value="executive" onchange="selectRoom('executive')">
+                                <div class="room-info">
+                                    <h4>Executive Suite</h4>
+                                    <p>65m² · Separate living · Lounge access</p>
+                                </div>
+                                <div class="room-price">$890 <span>/night</span></div>
+                            </label>
+                            
+                            <label class="room-option" id="roomPresidential">
+                                <input type="radio" name="roomRadio" value="presidential" onchange="selectRoom('presidential')">
+                                <div class="room-info">
+                                    <h4>Presidential Suite</h4>
+                                    <p>120m² · Butler service · Private terrace</p>
+                                </div>
+                                <div class="room-price">$2,490 <span>/night</span></div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Special Requests Section -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-comment"></i> special requests</h3>
+                        <div class="form-group">
+                            <textarea class="form-control" id="requests" rows="4" placeholder="Dietary requirements, airport transfer, anniversary celebration..."></textarea>
+                        </div>
+                        
+                        <div class="form-group" style="margin-top: 1.5rem;">
+                            <label>preferred payment method</label>
+                            <select class="form-control" id="payment">
+                                <option value="credit">Credit / Debit Card</option>
+                                <option value="paypal">PayPal</option>
+                                <option value="bank">Bank Transfer</option>
+                                <option value="amex">American Express</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%; font-size: 1.2rem; padding: 1.2rem;">
+                        <i class="fas fa-lock" style="margin-right: 0.5rem;"></i> complete booking
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Booking Summary Sidebar -->
+            <div class="booking-sidebar">
+                <div class="sidebar-header">
+                    <i class="fas fa-file-invoice"></i>
+                    <h3>your stay</h3>
+                </div>
+                
+                <div class="booking-summary" id="summary">
+                    <div class="summary-item">
+                        <span class="summary-label">Branch</span>
+                        <span class="summary-value" id="summaryBranch">Not selected</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Room</span>
+                        <span class="summary-value" id="summaryRoom">Not selected</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Check-in</span>
+                        <span class="summary-value" id="summaryCheckin">—</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Check-out</span>
+                        <span class="summary-value" id="summaryCheckout">—</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Guests</span>
+                        <span class="summary-value" id="summaryGuests">2 adults</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Nights</span>
+                        <span class="summary-value" id="summaryNights">0</span>
+                    </div>
+                </div>
+                
+                <div class="total-price" id="totalPrice">
+                    $0 <span>total</span>
+                </div>
+                
+                <div class="secure-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>256-bit SSL secure booking</span>
+                </div>
+                
+                <button class="btn-small" style="width: 100%; background: #C6A75E; color: #0B1C2D;" onclick="document.getElementById('bookingForm').scrollIntoView({behavior: 'smooth'})">
+                    <i class="fas fa-pencil-alt"></i> edit details
+                </button>
+                
+                <ul class="benefits-list">
+                    <li><i class="fas fa-check-circle"></i> Best rate guaranteed</li>
+                    <li><i class="fas fa-check-circle"></i> Free cancellation (48h)</li>
+                    <li><i class="fas fa-check-circle"></i> No booking fees</li>
+                    <li><i class="fas fa-check-circle"></i> Loyalty points eligible</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>NUVORIA</h4>
+                    <p>since 2025 · timeless luxury</p>
+                </div>
+                <div>
+                    <h4>support</h4>
+                    <a href="#">FAQs</a>
+                    <a href="#">contact</a>
+                    <a href="#">terms</a>
+                </div>
+                <div>
+                    <h4>legal</h4>
+                    <a href="#">privacy</a>
+                    <a href="#">cookies</a>
+                </div>
+                <div>
+                    <h4>follow</h4>
+                    <div class="social">
+                        <i class="fab fa-instagram"></i>
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">© <span id="currentYear"></span> NUVORIA hotels. all rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content">
+            <h2><i class="fas fa-check-circle" style="color: #C6A75E;"></i> booking confirmed</h2>
+            <p>Your reservation has been successfully processed.</p>
+            
+            <div class="confirmation-details" id="confirmationDetails">
+                <!-- Dynamically filled -->
+            </div>
+            
+            <p style="margin-bottom: 2rem;">A confirmation email has been sent to your inbox.</p>
+            
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button class="btn" onclick="closeModal()">done</button>
+                <button class="btn-small" onclick="window.location.href='index.html'">return home</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Sticky navbar
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('sticky', window.scrollY > 20);
+            });
+
+            // Mobile hamburger menu
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            if (hamburger) {
+                hamburger.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                });
+            }
+
+            // Dynamic footer year
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            // Room prices mapping
+            const roomPrices = {
+                'standard': 390,
+                'deluxe': 590,
+                'executive': 890,
+                'presidential': 2490
+            };
+
+            // Room display names
+            const roomNames = {
+                'standard': 'Standard Room',
+                'deluxe': 'Deluxe Room',
+                'executive': 'Executive Suite',
+                'presidential': 'Presidential Suite'
+            };
+
+            // Branch display names
+            const branchNames = {
+                'geneva': 'NUVORIA Geneva',
+                'kyoto': 'NUVORIA Kyoto',
+                'aspen': 'NUVORIA Aspen',
+                'dubai': 'NUVORIA Dubai'
+            };
+
+            // Update summary function
+            window.updateSummary = function() {
+                // Branch
+                const branch = document.getElementById('branch').value;
+                document.getElementById('summaryBranch').textContent = branch ? branchNames[branch] : 'Not selected';
+                
+                // Room
+                const room = document.getElementById('roomType').value;
+                document.getElementById('summaryRoom').textContent = room ? roomNames[room] : 'Not selected';
+                
+                // Dates
+                const checkin = document.getElementById('checkin').value;
+                const checkout = document.getElementById('checkout').value;
+                document.getElementById('summaryCheckin').textContent = checkin || '—';
+                document.getElementById('summaryCheckout').textContent = checkout || '—';
+                
+                // Guests
+                const adults = document.getElementById('adults').value;
+                const children = document.getElementById('children').value;
+                let guestText = adults + ' adult' + (adults != 1 ? 's' : '');
+                if (children > 0) {
+                    guestText += ', ' + children + ' child' + (children != 1 ? 'ren' : '');
+                }
+                document.getElementById('summaryGuests').textContent = guestText;
+                
+                // Nights calculation
+                if (checkin && checkout) {
+                    const start = new Date(checkin);
+                    const end = new Date(checkout);
+                    const diffTime = Math.abs(end - start);
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                    document.getElementById('summaryNights').textContent = diffDays;
+                    
+                    // Total price
+                    const roomPrice = room ? roomPrices[room] : 0;
+                    const total = roomPrice * diffDays;
+                    document.getElementById('totalPrice').innerHTML = `$${total.toLocaleString()} <span>total</span>`;
+                } else {
+                    document.getElementById('summaryNights').textContent = '0';
+                    document.getElementById('totalPrice').innerHTML = '$0 <span>total</span>';
+                }
+            };
+
+            // Select room from cards
+            window.selectRoom = function(roomType) {
+                document.getElementById('roomType').value = roomType;
+                
+                // Update radio button visual
+                document.querySelectorAll('.room-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                document.getElementById('room' + roomType.charAt(0).toUpperCase() + roomType.slice(1)).classList.add('selected');
+                
+                updateSummary();
+            };
+
+            // Form validation
+            window.validateBooking = function(event) {
+                event.preventDefault();
+                
+                // Reset errors
+                document.querySelectorAll('.form-control').forEach(input => {
+                    input.classList.remove('error');
+                });
+                document.querySelectorAll('.error-message').forEach(msg => {
+                    msg.classList.remove('show');
+                });
+                
+                let isValid = true;
+                
+                // Validate full name
+                const name = document.getElementById('fullName');
+                if (!name.value.trim()) {
+                    name.classList.add('error');
+                    document.getElementById('nameError').classList.add('show');
+                    isValid = false;
+                }
+                
+                // Validate email
+                const email = document.getElementById('email');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!email.value.trim() || !emailRegex.test(email.value)) {
+                    email.classList.add('error');
+                    document.getElementById('emailError').classList.add('show');
+                    isValid = false;
+                }
+                
+                // Validate phone
+                const phone = document.getElementById('phone');
+                if (!phone.value.trim()) {
+                    phone.classList.add('error');
+                    document.getElementById('phoneError').classList.add('show');
+                    isValid = false;
+                }
+                
+                // Validate country
+                const country = document.getElementById('country');
+                if (!country.value) {
+                    country.classList.add('error');
+                    document.getElementById('countryError').classList.add('show');
+                    isValid = false;
+                }
+                
+                // Validate branch
+                const branch = document.getElementById('branch');
+                if (!branch.value) {
+                    branch.classList.add('error');
+                    document.getElementById('branchError').classList.add('show');
+                    isValid = false;
+                }
+                
+                // Validate room
+                const room = document.getElementById('roomType');
+                if (!room.value) {
+                    room.classList.add('error');
+                    document.getElementById('roomError').classList.add('show');
+                    isValid = false;
+                }
+                
+                // Validate dates
+                const checkin = document.getElementById('checkin');
+                if (!checkin.value) {
+                    checkin.classList.add('error');
+                    document.getElementById('checkinError').classList.add('show');
+                    isValid = false;
+                }
+                
+                const checkout = document.getElementById('checkout');
+                if (!checkout.value) {
+                    checkout.classList.add('error');
+                    document.getElementById('checkoutError').classList.add('show');
+                    isValid = false;
+                }
+                
+                // Validate date logic
+                if (checkin.value && checkout.value) {
+                    const start = new Date(checkin.value);
+                    const end = new Date(checkout.value);
+                    if (end <= start) {
+                        checkout.classList.add('error');
+                        document.getElementById('checkoutError').textContent = 'Check-out must be after check-in';
+                        document.getElementById('checkoutError').classList.add('show');
+                        isValid = false;
+                    }
+                }
+                
+                if (isValid) {
+                    // Show confirmation modal
+                    showConfirmation();
+                }
+                
+                return false;
+            };
+
+            // Show confirmation modal
+            function showConfirmation() {
+                const modal = document.getElementById('confirmationModal');
+                const details = document.getElementById('confirmationDetails');
+                
+                const branch = branchNames[document.getElementById('branch').value];
+                const room = roomNames[document.getElementById('roomType').value];
+                const checkin = document.getElementById('checkin').value;
+                const checkout = document.getElementById('checkout').value;
+                const name = document.getElementById('fullName').value;
+                const nights = document.getElementById('summaryNights').textContent;
+                const total = document.getElementById('totalPrice').innerHTML;
+                
+                // Format dates
+                const checkinDate = new Date(checkin).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                const checkoutDate = new Date(checkout).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                
+                details.innerHTML = `
+                    <div class="detail-row"><span class="detail-label">Guest:</span><span class="detail-value">${name}</span></div>
+                    <div class="detail-row"><span class="detail-label">Property:</span><span class="detail-value">${branch}</span></div>
+                    <div class="detail-row"><span class="detail-label">Room:</span><span class="detail-value">${room}</span></div>
+                    <div class="detail-row"><span class="detail-label">Check-in:</span><span class="detail-value">${checkinDate}</span></div>
+                    <div class="detail-row"><span class="detail-label">Check-out:</span><span class="detail-value">${checkoutDate}</span></div>
+                    <div class="detail-row"><span class="detail-label">Nights:</span><span class="detail-value">${nights}</span></div>
+                    <div class="detail-row"><span class="detail-label">Total paid:</span><span class="detail-value" style="color: #C6A75E;">${total}</span></div>
+                `;
+                
+                modal.classList.add('active');
+            }
+
+            window.closeModal = function() {
+                document.getElementById('confirmationModal').classList.remove('active');
+            };
+
+            // Close modal when clicking outside
+            const modal = document.getElementById('confirmationModal');
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            // Initialize listeners for summary updates
+            document.getElementById('adults').addEventListener('change', updateSummary);
+            document.getElementById('children').addEventListener('change', updateSummary);
+            
+            // Set minimum dates for date inputs
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('checkin').min = today;
+            document.getElementById('checkout').min = today;
+            
+            // Update checkout min when checkin changes
+            document.getElementById('checkin').addEventListener('change', function() {
+                document.getElementById('checkout').min = this.value;
+                if (document.getElementById('checkout').value && document.getElementById('checkout').value < this.value) {
+                    document.getElementById('checkout').value = '';
+                }
+                updateSummary();
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUVORIA | gallery</title>
+    <!-- Font Awesome (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== RESET & GLOBAL (Royal Luxury palette) ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
+        body { background-color: #F8F5F0; color: #2B2B2B; line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3 { font-weight: 300; letter-spacing: 0.5px; }
+        h2 { font-size: 2.5rem; margin-bottom: 2rem; border-left: 6px solid #C6A75E; padding-left: 1.5rem; }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+        .text-gold { color: #C6A75E; }
+        
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; background: #0B1C2D; color: #F8F5F0;
+            padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: all 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .navbar.sticky { padding: 0.5rem 2rem; background: rgba(11,28,45,0.98); backdrop-filter: blur(4px); }
+        .logo { font-size: 2rem; font-weight: 300; letter-spacing: 4px; }
+        .logo span { color: #C6A75E; font-weight: 500; }
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-links a { font-size: 1rem; font-weight: 400; transition: color 0.2s; }
+        .nav-links a:hover { color: #C6A75E; }
+        .nav-links .active { color: #C6A75E; border-bottom: 2px solid #C6A75E; }
+        .hamburger { display: none; font-size: 2rem; cursor: pointer; color: #C6A75E; }
+        
+        /* ===== PAGE HEADER ===== */
+        .page-header {
+            margin-top: 80px;
+            background: linear-gradient(rgba(11,28,45,0.85), rgba(11,28,45,0.85)), url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1600');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #F8F5F0;
+        }
+        .page-header h1 { font-size: 4rem; font-weight: 300; animation: fadeInDown 1s; }
+        .page-header h1 span { color: #C6A75E; font-weight: 400; }
+        .page-header p { font-size: 1.3rem; margin-top: 1rem; opacity: 0.9; }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* ===== GALLERY FILTER ===== */
+        .gallery-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 3rem auto;
+            padding: 1rem;
+            background: white;
+            border-radius: 60px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            max-width: 800px;
+        }
+        
+        .filter-btn {
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            background: #F8F5F0;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #2B2B2B;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .filter-btn i { color: #C6A75E; transition: all 0.3s; }
+        .filter-btn:hover, .filter-btn.active {
+            background: #C6A75E;
+            color: #0B1C2D;
+        }
+        .filter-btn:hover i, .filter-btn.active i { color: #0B1C2D; }
+        
+        /* ===== GALLERY GRID ===== */
+        .gallery-section { padding: 2rem 0 6rem; }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            aspect-ratio: 4/3;
+            opacity: 0;
+            transform: scale(0.9);
+            animation: fadeInScale 0.6s forwards;
+        }
+        
+        @keyframes fadeInScale {
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.02) translateY(-5px);
+            box-shadow: 0 30px 60px rgba(198,167,94,0.3);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(11,28,45,0.9), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            color: #F8F5F0;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-overlay h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+        
+        .gallery-overlay p {
+            transform: translateY(20px);
+            transition: transform 0.4s ease 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .gallery-item:hover .gallery-overlay h3,
+        .gallery-item:hover .gallery-overlay p {
+            transform: translateY(0);
+        }
+        
+        .gallery-overlay i {
+            color: #C6A75E;
+        }
+        
+        /* ===== LIGHTBOX MODAL ===== */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(11,28,45,0.98);
+            z-index: 3000;
+            backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .lightbox.active {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .lightbox-content {
+            position: relative;
+            max-width: 1200px;
+            width: 90%;
+            max-height: 90vh;
+        }
+        
+        .lightbox-image {
+            width: 100%;
+            height: auto;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: #C6A75E;
+            color: #0B1C2D;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .lightbox-close:hover {
+            background: #E0C27A;
+            transform: rotate(90deg);
+        }
+        
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #C6A75E;
+            color: #0B1C2D;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .lightbox-nav:hover {
+            background: #E0C27A;
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .lightbox-nav.prev { left: -70px; }
+        .lightbox-nav.next { right: -70px; }
+        
+        .lightbox-caption {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            color: #F8F5F0;
+            font-size: 1.1rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .lightbox-caption i {
+            color: #C6A75E;
+        }
+        
+        /* ===== VIDEO TOUR SECTION ===== */
+        .video-section {
+            background: #0B1C2D;
+            color: #F8F5F0;
+            border-radius: 60px;
+            padding: 5rem;
+            margin: 5rem 0;
+            text-align: center;
+        }
+        
+        .video-section h2 {
+            color: #F8F5F0;
+            border-left-color: #C6A75E;
+        }
+        
+        .video-placeholder {
+            position: relative;
+            border-radius: 40px;
+            overflow: hidden;
+            margin-top: 3rem;
+            cursor: pointer;
+        }
+        
+        .video-placeholder img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        
+        .video-placeholder:hover img {
+            transform: scale(1.05);
+        }
+        
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #C6A75E;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #0B1C2D;
+            transition: all 0.4s;
+            box-shadow: 0 0 30px rgba(198,167,94,0.5);
+        }
+        
+        .play-button:hover {
+            transform: translate(-50%, -50%) scale(1.2);
+            background: #E0C27A;
+        }
+        
+        /* ===== INSTAGRAM FEED ===== */
+        .instagram-section {
+            background: white;
+            border-radius: 60px;
+            padding: 5rem;
+            margin: 5rem 0;
+            text-align: center;
+        }
+        
+        .instagram-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1rem;
+            margin: 3rem 0;
+        }
+        
+        .instagram-item {
+            aspect-ratio: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .instagram-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 30px rgba(198,167,94,0.3);
+        }
+        
+        .instagram-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* ===== STATS SECTION ===== */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin: 5rem 0;
+            text-align: center;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+            transition: all 0.3s;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(198,167,94,0.15);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: #C6A75E;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            color: #0B1C2D;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: #0B1C2D;
+            color: #F8F5F0;
+            padding: 4rem 0 2rem;
+            margin-top: 5rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+            gap: 3rem;
+        }
+        
+        .footer-grid a {
+            display: block;
+            margin: 0.5rem 0;
+            color: #ccc;
+            transition: 0.2s;
+        }
+        
+        .footer-grid a:hover {
+            color: #C6A75E;
+        }
+        
+        .social i {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: #C6A75E;
+            transition: 0.3s;
+        }
+        
+        .social i:hover {
+            transform: translateY(-3px);
+            color: #E0C27A;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            color: #888;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .instagram-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #0B1C2D;
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+            .nav-links.active { display: flex; }
+            .hamburger { display: block; }
+            
+            .page-header h1 { font-size: 3rem; }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .stats-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .instagram-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .lightbox-nav.prev { left: 10px; }
+            .lightbox-nav.next { right: 10px; }
+            
+            .video-section,
+            .instagram-section {
+                padding: 3rem 2rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .container { padding: 0 1rem; }
+            h2 { font-size: 2rem; }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .instagram-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .play-button {
+                width: 70px;
+                height: 70px;
+                font-size: 1.8rem;
+            }
+           .btn-small { background: #0B1C2D; color: #F8F5F0; padding: 0.5rem 1.5rem; border-radius: 40px; font-weight: 500; transition: 0.2s; display: inline-block; }
+           .btn-small { border-radius: 35px; }
+        .btn-small:hover { background: #C6A75E; color: #0B1C2D; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">NUVORIA<span>.</span></div>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="branches.html">Branches</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="gallery.html" class="active">Gallery</a>
+            <a href="contact.html">Contact</a>
+            <a href="booking.html" class="btn-small" style="background:#C6A75E; color:#0B1C2D;">Book now</a>
+        </div>
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>visual <span>diary</span></h1>
+            <p>a glimpse into the world of NUVORIA</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Gallery Filter -->
+        <div class="container">
+            <div class="gallery-filter">
+                <button class="filter-btn active" data-filter="all"><i class="fas fa-images"></i> All</button>
+                <button class="filter-btn" data-filter="lobby"><i class="fas fa-building"></i> Lobby</button>
+                <button class="filter-btn" data-filter="rooms"><i class="fas fa-bed"></i> Rooms</button>
+                <button class="filter-btn" data-filter="dining"><i class="fas fa-utensils"></i> Dining</button>
+                <button class="filter-btn" data-filter="spa"><i class="fas fa-spa"></i> Spa</button>
+                <button class="filter-btn" data-filter="events"><i class="fas fa-glass-cheers"></i> Events</button>
+            </div>
+        </div>
+
+        <!-- Gallery Grid Section -->
+        <section class="gallery-section">
+            <div class="container">
+                <div class="gallery-grid" id="galleryGrid">
+                    <!-- Lobby & Architecture -->
+                    <div class="gallery-item" data-category="lobby" data-index="0">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800" alt="Grand Lobby">
+                        <div class="gallery-overlay">
+                            <h3>Grand Lobby</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Geneva</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item" data-category="lobby" data-index="1">
+                        <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=800" alt="Lobby Lounge">
+                        <div class="gallery-overlay">
+                            <h3>Lobby Lounge</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Kyoto</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Rooms -->
+                    <div class="gallery-item" data-category="rooms" data-index="2">
+                        <img src="https://images.unsplash.com/photo-1590073242678-70ee3fc28e8e?w=800" alt="Presidential Suite">
+                        <div class="gallery-overlay">
+                            <h3>Presidential Suite</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Dubai</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item" data-category="rooms" data-index="3">
+                        <img src="https://images.unsplash.com/photo-1587985064135-0366536eab42?w=800" alt="Executive Suite">
+                        <div class="gallery-overlay">
+                            <h3>Executive Suite</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Aspen</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item" data-category="rooms" data-index="4">
+                        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800" alt="Deluxe Room">
+                        <div class="gallery-overlay">
+                            <h3>Deluxe Room</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Geneva</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Dining -->
+                    <div class="gallery-item" data-category="dining" data-index="5">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800" alt="Michelin Restaurant">
+                        <div class="gallery-overlay">
+                            <h3>Le NUVORIA</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Geneva</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item" data-category="dining" data-index="6">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800" alt="Rooftop Bar">
+                        <div class="gallery-overlay">
+                            <h3>Sky Lounge</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Dubai</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item" data-category="dining" data-index="7">
+                        <img src="https://images.unsplash.com/photo-1552566624-52f8b3d3b9a4?w=800" alt="Kaiseki Dining">
+                        <div class="gallery-overlay">
+                            <h3>Kaiseki Room</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Kyoto</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Spa -->
+                    <div class="gallery-item" data-category="spa" data-index="8">
+                        <img src="https://images.unsplash.com/photo-1544161515-4ab6e450b1b2?w=800" alt="Spa Treatment">
+                        <div class="gallery-overlay">
+                            <h3>NUVORIA Spa</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Aspen</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item" data-category="spa" data-index="9">
+                        <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=800" alt="Infinity Pool">
+                        <div class="gallery-overlay">
+                            <h3>Infinity Pool</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Dubai</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Events -->
+                    <div class="gallery-item" data-category="events" data-index="10">
+                        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800" alt="Ballroom">
+                        <div class="gallery-overlay">
+                            <h3>Grand Ballroom</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Geneva</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item" data-category="events" data-index="11">
+                        <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=800" alt="Wedding Setup">
+                        <div class="gallery-overlay">
+                            <h3>Wedding Pavilion</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Kyoto</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Architecture & Exterior -->
+                    <div class="gallery-item" data-category="lobby" data-index="12">
+                        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800" alt="Exterior Geneva">
+                        <div class="gallery-overlay">
+                            <h3>Lake Geneva View</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Geneva</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item" data-category="lobby" data-index="13">
+                        <img src="https://images.unsplash.com/photo-1625244724120-1fd1d34d00f6?w=800" alt="Kyoto Garden">
+                        <div class="gallery-overlay">
+                            <h3>Zen Garden</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Kyoto</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <div class="container">
+            <div class="stats-section">
+                <div class="stat-item">
+                    <div class="stat-number" id="statRooms">450+</div>
+                    <div class="stat-label">Luxury Rooms</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="statBranches">12</div>
+                    <div class="stat-label">Global Branches</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="statAwards">28</div>
+                    <div class="stat-label">International Awards</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="statStaff">1.2k</div>
+                    <div class="stat-label">Dedicated Staff</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Tour Section -->
+        <div class="container">
+            <div class="video-section">
+                <h2>cinematic <span class="text-gold">tour</span></h2>
+                <div class="video-placeholder" onclick="playVideo()">
+                    <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1600" alt="Video Tour">
+                    <div class="play-button">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <p style="margin-top: 2rem; opacity: 0.9;">Experience the NUVORIA difference in 60 seconds</p>
+            </div>
+        </div>
+
+        <!-- Instagram Feed -->
+        <div class="container">
+            <div class="instagram-section">
+                <h2>@nuvoria <span class="text-gold">stories</span></h2>
+                <div class="instagram-grid">
+                    <div class="instagram-item"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=400" alt="Instagram 1"></div>
+                    <div class="instagram-item"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400" alt="Instagram 2"></div>
+                    <div class="instagram-item"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400" alt="Instagram 3"></div>
+                    <div class="instagram-item"><img src="https://images.unsplash.com/photo-1590073242678-70ee3fc28e8e?w=400" alt="Instagram 4"></div>
+                    <div class="instagram-item"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400" alt="Instagram 5"></div>
+                    <div class="instagram-item"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400" alt="Instagram 6"></div>
+                </div>
+                <a href="#" style="display: inline-block; margin-top: 2rem; color: #C6A75E; font-weight: 500;">Follow us on Instagram <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>NUVORIA</h4>
+                    <p>since 2025 · timeless luxury</p>
+                </div>
+                <div>
+                    <h4>gallery</h4>
+                    <a href="#">Lobby</a>
+                    <a href="#">Rooms</a>
+                    <a href="#">Dining</a>
+                    <a href="#">Spa</a>
+                </div>
+                <div>
+                    <h4>legal</h4>
+                    <a href="#">privacy</a>
+                    <a href="#">terms</a>
+                </div>
+                <div>
+                    <h4>follow</h4>
+                    <div class="social">
+                        <i class="fab fa-instagram"></i>
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">© <span id="currentYear"></span> NUVORIA hotels. all rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+            <button class="lightbox-nav prev" onclick="changeImage(-1)"><i class="fas fa-chevron-left"></i></button>
+            <img src="" alt="" class="lightbox-image" id="lightboxImage">
+            <button class="lightbox-nav next" onclick="changeImage(1)"><i class="fas fa-chevron-right"></i></button>
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Sticky navbar
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('sticky', window.scrollY > 20);
+            });
+
+            // Mobile hamburger menu
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            if (hamburger) {
+                hamburger.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                });
+            }
+
+            // Dynamic footer year
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            // Gallery filtering
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    const filterValue = button.getAttribute('data-filter');
+
+                    galleryItems.forEach((item, index) => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                            // Re-trigger animation
+                            item.style.animation = 'none';
+                            item.offsetHeight;
+                            item.style.animation = 'fadeInScale 0.6s forwards';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Animated counters
+            function animateCounter(element, target, suffix = '') {
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        element.textContent = target + suffix;
+                        clearInterval(timer);
+                    } else {
+                        element.textContent = Math.floor(current) + suffix;
+                    }
+                }, 30);
+            }
+
+            // Intersection Observer for counters
+            const statsSection = document.querySelector('.stats-section');
+            const statRooms = document.getElementById('statRooms');
+            const statBranches = document.getElementById('statBranches');
+            const statAwards = document.getElementById('statAwards');
+            const statStaff = document.getElementById('statStaff');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter(statRooms, 450, '+');
+                        animateCounter(statBranches, 12, '');
+                        animateCounter(statAwards, 28, '');
+                        animateCounter(statStaff, 1200, '');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            if (statsSection) {
+                observer.observe(statsSection);
+            }
+        })();
+
+        // Lightbox functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        let currentImageIndex = 0;
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        // Add click event to all gallery items
+        galleryItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                openLightbox(index);
+            });
+        });
+
+        function openLightbox(index) {
+            currentImageIndex = index;
+            updateLightboxImage();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function changeImage(direction) {
+            currentImageIndex += direction;
+            
+            // Wrap around
+            if (currentImageIndex < 0) {
+                currentImageIndex = galleryItems.length - 1;
+            } else if (currentImageIndex >= galleryItems.length) {
+                currentImageIndex = 0;
+            }
+            
+            updateLightboxImage();
+        }
+
+        function updateLightboxImage() {
+            const item = galleryItems[currentImageIndex];
+            const img = item.querySelector('img');
+            const title = item.querySelector('h3')?.textContent || 'NUVORIA';
+            const location = item.querySelector('p')?.textContent || 'Luxury experience';
+            
+            lightboxImage.src = img.src;
+            lightboxImage.alt = title;
+            lightboxCaption.innerHTML = `<i class="fas fa-camera"></i> ${title} · ${location}`;
+        }
+
+        // Keyboard navigation for lightbox
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            
+            if (e.key === 'Escape') {
+                closeLightbox();
+            } else if (e.key === 'ArrowLeft') {
+                changeImage(-1);
+            } else if (e.key === 'ArrowRight') {
+                changeImage(1);
+            }
+        });
+
+        // Video tour simulation
+        function playVideo() {
+            alert('Video tour would play here. In production, embed a YouTube/Vimeo player.');
+        }
+    </script>
+</body>
+</html>

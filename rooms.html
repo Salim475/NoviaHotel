@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUVORIA | luxury rooms & suites</title>
+    <!-- Font Awesome (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== RESET & GLOBAL (Royal Luxury palette) ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
+        body { background-color: #F8F5F0; color: #2B2B2B; line-height: 1.6; }
+        h1, h2, h3, h4 { font-weight: 300; letter-spacing: 0.5px; }
+        h2 { font-size: 2.5rem; margin-bottom: 2rem; border-left: 6px solid #C6A75E; padding-left: 1.5rem; }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+        .btn {
+            display: inline-block; background: #C6A75E; color: #0B1C2D; padding: 0.9rem 2.2rem;
+            font-weight: 600; border: none; cursor: pointer; transition: all 0.3s; letter-spacing: 1px;
+            border-radius: 4px; box-shadow: 0 4px 12px rgba(198,167,94,0.3);
+        }
+        .btn:hover { background: #E0C27A; transform: translateY(-2px); box-shadow: 0 12px 24px rgba(198,167,94,0.4); }
+        .btn-small {
+            background: #0B1C2D; color: #F8F5F0; padding: 0.7rem 1.8rem; border-radius: 40px;
+            font-weight: 500; transition: all 0.3s; display: inline-block; border: none; cursor: pointer;
+        }
+        .btn-small:hover { background: #C6A75E; color: #0B1C2D; transform: translateX(5px); }
+        .section-padding { padding: 5rem 0; }
+        .text-gold { color: #C6A75E; }
+        
+        /* ===== NAVBAR (consistent with brand) ===== */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; background: #0B1C2D; color: #F8F5F0;
+            padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: all 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .navbar.sticky { padding: 0.5rem 2rem; background: rgba(11,28,45,0.98); backdrop-filter: blur(4px); }
+        .logo { font-size: 2rem; font-weight: 300; letter-spacing: 4px; }
+        .logo span { color: #C6A75E; font-weight: 500; }
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-links a { font-size: 1rem; font-weight: 400; transition: color 0.2s; }
+        .nav-links a:hover { color: #C6A75E; }
+        .nav-links .active { color: #C6A75E; border-bottom: 2px solid #C6A75E; }
+        .hamburger { display: none; font-size: 2rem; cursor: pointer; color: #C6A75E; }
+        
+        /* ===== PAGE HEADER ===== */
+        .page-header {
+            margin-top: 80px;
+            background: linear-gradient(rgba(11,28,45,0.8), rgba(11,28,45,0.8)), url('https://images.unsplash.com/photo-1590073242678-70ee3fc28e8e?w=1600');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #F8F5F0;
+        }
+        .page-header h1 { font-size: 4rem; font-weight: 300; }
+        .page-header h1 span { color: #C6A75E; font-weight: 400; }
+        
+        /* ===== FILTER BAR ===== */
+        .filter-bar {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 60px;
+            margin: -2rem auto 3rem;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+        }
+        .filter-btn {
+            padding: 0.7rem 1.8rem;
+            border-radius: 40px;
+            background: #F8F5F0;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #2B2B2B;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .filter-btn i { color: #C6A75E; }
+        .filter-btn:hover, .filter-btn.active {
+            background: #C6A75E;
+            color: #0B1C2D;
+        }
+        .filter-btn:hover i, .filter-btn.active i { color: #0B1C2D; }
+        
+        /* ===== ROOMS GRID ===== */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .room-card {
+            background: white;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s forwards;
+            position: relative;
+        }
+        
+        .room-card:nth-child(1) { animation-delay: 0.1s; }
+        .room-card:nth-child(2) { animation-delay: 0.2s; }
+        .room-card:nth-child(3) { animation-delay: 0.3s; }
+        .room-card:nth-child(4) { animation-delay: 0.4s; }
+        .room-card:nth-child(5) { animation-delay: 0.5s; }
+        .room-card:nth-child(6) { animation-delay: 0.6s; }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .room-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 40px 60px rgba(198,167,94,0.15);
+        }
+        
+        .room-image {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .room-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .room-card:hover .room-image img {
+            transform: scale(1.1);
+        }
+        
+        .room-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: #C6A75E;
+            color: #0B1C2D;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            z-index: 2;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .room-content {
+            padding: 2.5rem;
+        }
+        
+        .room-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .room-title h3 {
+            font-size: 2rem;
+            color: #0B1C2D;
+        }
+        
+        .room-size {
+            color: #C6A75E;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .room-description {
+            color: #4a4a4a;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .room-amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem 0;
+            border-top: 1px solid rgba(198,167,94,0.2);
+            border-bottom: 1px solid rgba(198,167,94,0.2);
+        }
+        
+        .amenity-icon {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #F8F5F0;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        
+        .amenity-icon i {
+            color: #C6A75E;
+            font-size: 1.1rem;
+        }
+        
+        .amenity-icon:hover {
+            background: #C6A75E;
+            color: #0B1C2D;
+        }
+        
+        .amenity-icon:hover i {
+            color: #0B1C2D;
+        }
+        
+        .room-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: #0B1C2D;
+        }
+        
+        .price span {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 400;
+        }
+        
+        .book-now-btn {
+            background: #0B1C2D;
+            color: #F8F5F0;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .book-now-btn:hover {
+            background: #C6A75E;
+            color: #0B1C2D;
+        }
+        
+        .book-now-btn i {
+            font-size: 0.9rem;
+            transition: transform 0.3s;
+        }
+        
+        .book-now-btn:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* ===== SUITE UPGRADE SECTION ===== */
+        .upgrade-section {
+            background: linear-gradient(135deg, #0B1C2D 0%, #1a2c3d 100%);
+            color: #F8F5F0;
+            border-radius: 60px;
+            padding: 5rem;
+            margin: 5rem 0;
+            text-align: center;
+        }
+        
+        .upgrade-section h2 {
+            color: #F8F5F0;
+            border-left-color: #C6A75E;
+        }
+        
+        .upgrade-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .upgrade-item {
+            text-align: center;
+        }
+        
+        .upgrade-item i {
+            font-size: 3rem;
+            color: #C6A75E;
+            margin-bottom: 1.5rem;
+        }
+        
+        .upgrade-item h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* ===== ROOM COMPARISON ===== */
+        .comparison-section {
+            background: white;
+            border-radius: 60px;
+            padding: 5rem;
+            margin: 5rem 0;
+        }
+        
+        .comparison-table {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .comparison-col {
+            text-align: center;
+        }
+        
+        .comparison-col h4 {
+            font-size: 1.3rem;
+            color: #0B1C2D;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #C6A75E;
+            padding-bottom: 1rem;
+        }
+        
+        .comparison-col ul {
+            list-style: none;
+        }
+        
+        .comparison-col li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(198,167,94,0.1);
+        }
+        
+        .comparison-col li i {
+            color: #C6A75E;
+            margin-right: 0.5rem;
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: #0B1C2D;
+            color: #F8F5F0;
+            padding: 4rem 0 2rem;
+            margin-top: 5rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+            gap: 3rem;
+        }
+        
+        .footer-grid a {
+            display: block;
+            margin: 0.5rem 0;
+            color: #ccc;
+            transition: 0.2s;
+        }
+        
+        .footer-grid a:hover {
+            color: #C6A75E;
+        }
+        
+        .social i {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: #C6A75E;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            color: #888;
+        }
+        
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: #F8F5F0;
+            padding: 3rem;
+            border-radius: 40px;
+            max-width: 500px;
+            width: 90%;
+            border-left: 12px solid #C6A75E;
+            animation: slideIn 0.4s;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .modal-content h2 {
+            border-left: none;
+            padding-left: 0;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #0B1C2D;
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+            .nav-links.active { display: flex; }
+            .hamburger { display: block; }
+            
+            .rooms-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .upgrade-grid,
+            .comparison-table {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .upgrade-section,
+            .comparison-section {
+                padding: 3rem 2rem;
+            }
+            
+            .page-header h1 {
+                font-size: 3rem;
+            }
+            
+            .filter-bar {
+                border-radius: 30px;
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .container { padding: 0 1rem; }
+            h2 { font-size: 2rem; }
+            
+            .room-title {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .room-footer {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">NUVORIA<span>.</span></div>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="branches.html">Branches</a>
+            <a href="rooms.html" class="active">Rooms</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+            <a href="booking.html" class="btn-small" style="background:#C6A75E; color:#0B1C2D;">Book now</a>
+        </div>
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>rooms & <span>suites</span></h1>
+            <p style="font-size: 1.3rem; margin-top: 1rem;">timeless elegance, redefined comfort</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all"><i class="fas fa-hotel"></i> All Rooms</button>
+            <button class="filter-btn" data-filter="standard"><i class="fas fa-bed"></i> Standard</button>
+            <button class="filter-btn" data-filter="deluxe"><i class="fas fa-crown"></i> Deluxe</button>
+            <button class="filter-btn" data-filter="executive"><i class="fas fa-briefcase"></i> Executive</button>
+            <button class="filter-btn" data-filter="presidential"><i class="fas fa-star"></i> Presidential</button>
+        </div>
+
+        <!-- Rooms Grid -->
+        <section class="section-padding">
+            <h2>choose your <span class="text-gold">sanctuary</span></h2>
+            
+            <div class="rooms-grid" id="roomsGrid">
+                <!-- Standard Room -->
+                <div class="room-card" data-category="standard">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800" alt="Standard Room">
+                        <div class="room-badge">Standard</div>
+                    </div>
+                    <div class="room-content">
+                        <div class="room-title">
+                            <h3>Standard Room</h3>
+                            <span class="room-size"><i class="fas fa-vector-square"></i> 35m²</span>
+                        </div>
+                        <p class="room-description">
+                            Elegantly appointed room with city views, perfect for the discerning solo traveler or couple. Features luxurious bedding and modern amenities.
+                        </p>
+                        <div class="room-amenities">
+                            <span class="amenity-icon"><i class="fas fa-wifi"></i> WiFi</span>
+                            <span class="amenity-icon"><i class="fas fa-coffee"></i> Coffee</span>
+                            <span class="amenity-icon"><i class="fas fa-tv"></i> Smart TV</span>
+                            <span class="amenity-icon"><i class="fas fa-snowflake"></i> AC</span>
+                            <span class="amenity-icon"><i class="fas fa-bath"></i> Marble bath</span>
+                        </div>
+                        <div class="room-footer">
+                            <div class="price">$390 <span>/ night</span></div>
+                            <button class="book-now-btn" onclick="showBookingModal('Standard Room', 390)">Book Now <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deluxe Room -->
+                <div class="room-card" data-category="deluxe">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800" alt="Deluxe Room">
+                        <div class="room-badge">Deluxe</div>
+                    </div>
+                    <div class="room-content">
+                        <div class="room-title">
+                            <h3>Deluxe Room</h3>
+                            <span class="room-size"><i class="fas fa-vector-square"></i> 45m²</span>
+                        </div>
+                        <p class="room-description">
+                            Spacious room with panoramic views. Features a separate seating area, walk-in closet, and upgraded bathroom with rainfall shower.
+                        </p>
+                        <div class="room-amenities">
+                            <span class="amenity-icon"><i class="fas fa-wifi"></i> WiFi</span>
+                            <span class="amenity-icon"><i class="fas fa-wine-glass"></i> Minibar</span>
+                            <span class="amenity-icon"><i class="fas fa-tv"></i> 55" TV</span>
+                            <span class="amenity-icon"><i class="fas fa-bath"></i> Rain Shower</span>
+                            <span class="amenity-icon"><i class="fas fa-tshirt"></i> Laundry</span>
+                        </div>
+                        <div class="room-footer">
+                            <div class="price">$590 <span>/ night</span></div>
+                            <button class="book-now-btn" onclick="showBookingModal('Deluxe Room', 590)">Book Now <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Executive Suite -->
+                <div class="room-card" data-category="executive">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1587985064135-0366536eab42?w=800" alt="Executive Suite">
+                        <div class="room-badge">Executive</div>
+                    </div>
+                    <div class="room-content">
+                        <div class="room-title">
+                            <h3>Executive Suite</h3>
+                            <span class="room-size"><i class="fas fa-vector-square"></i> 65m²</span>
+                        </div>
+                        <p class="room-description">
+                            Perfect for business travelers, featuring a separate living area, work desk, and access to the Executive Lounge with complimentary refreshments.
+                        </p>
+                        <div class="room-amenities">
+                            <span class="amenity-icon"><i class="fas fa-wifi"></i> WiFi</span>
+                            <span class="amenity-icon"><i class="fas fa-briefcase"></i> Work Desk</span>
+                            <span class="amenity-icon"><i class="fas fa-glass-cheers"></i> Lounge Access</span>
+                            <span class="amenity-icon"><i class="fas fa-coffee"></i> Nespresso</span>
+                            <span class="amenity-icon"><i class="fas fa-bath"></i> Jacuzzi</span>
+                        </div>
+                        <div class="room-footer">
+                            <div class="price">$890 <span>/ night</span></div>
+                            <button class="book-now-btn" onclick="showBookingModal('Executive Suite', 890)">Book Now <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Presidential Suite -->
+                <div class="room-card" data-category="presidential">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1590073242678-70ee3fc28e8e?w=800" alt="Presidential Suite">
+                        <div class="room-badge">Presidential</div>
+                    </div>
+                    <div class="room-content">
+                        <div class="room-title">
+                            <h3>Presidential Suite</h3>
+                            <span class="room-size"><i class="fas fa-vector-square"></i> 120m²</span>
+                        </div>
+                        <p class="room-description">
+                            The pinnacle of luxury. Features a master bedroom, living room, dining area, private terrace, and butler service. Panoramic views.
+                        </p>
+                        <div class="room-amenities">
+                            <span class="amenity-icon"><i class="fas fa-wifi"></i> WiFi</span>
+                            <span class="amenity-icon"><i class="fas fa-champagne-glasses"></i> Champagne</span>
+                            <span class="amenity-icon"><i class="fas fa-concierge-bell"></i> Butler</span>
+                            <span class="amenity-icon"><i class="fas fa-hot-tub"></i> Private Jacuzzi</span>
+                            <span class="amenity-icon"><i class="fas fa-tv"></i> 85" TV</span>
+                        </div>
+                        <div class="room-footer">
+                            <div class="price">$2,490 <span>/ night</span></div>
+                            <button class="book-now-btn" onclick="showBookingModal('Presidential Suite', 2490)">Book Now <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Standard Room (second branch variation) -->
+                <div class="room-card" data-category="standard">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800" alt="Standard Room Garden View">
+                        <div class="room-badge">Standard Garden</div>
+                    </div>
+                    <div class="room-content">
+                        <div class="room-title">
+                            <h3>Garden View Room</h3>
+                            <span class="room-size"><i class="fas fa-vector-square"></i> 38m²</span>
+                        </div>
+                        <p class="room-description">
+                            Overlooking our serene gardens, this room offers a peaceful retreat with nature views and fresh air.
+                        </p>
+                        <div class="room-amenities">
+                            <span class="amenity-icon"><i class="fas fa-wifi"></i> WiFi</span>
+                            <span class="amenity-icon"><i class="fas fa-leaf"></i> Garden View</span>
+                            <span class="amenity-icon"><i class="fas fa-coffee"></i> Coffee</span>
+                            <span class="amenity-icon"><i class="fas fa-bath"></i> Bath</span>
+                        </div>
+                        <div class="room-footer">
+                            <div class="price">$420 <span>/ night</span></div>
+                            <button class="book-now-btn" onclick="showBookingModal('Garden View Room', 420)">Book Now <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deluxe Suite (second variation) -->
+                <div class="room-card" data-category="deluxe">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800" alt="Deluxe Suite">
+                        <div class="room-badge">Deluxe Plus</div>
+                    </div>
+                    <div class="room-content">
+                        <div class="room-title">
+                            <h3>Deluxe Plus Suite</h3>
+                            <span class="room-size"><i class="fas fa-vector-square"></i> 55m²</span>
+                        </div>
+                        <p class="room-description">
+                            Enhanced deluxe experience with additional living space and premium amenities.
+                        </p>
+                        <div class="room-amenities">
+                            <span class="amenity-icon"><i class="fas fa-wifi"></i> WiFi</span>
+                            <span class="amenity-icon"><i class="fas fa-wine-glass-alt"></i> Wine</span>
+                            <span class="amenity-icon"><i class="fas fa-bath"></i> Spa Bath</span>
+                            <span class="amenity-icon"><i class="fas fa-tshirt"></i> Pressing</span>
+                        </div>
+                        <div class="room-footer">
+                            <div class="price">$750 <span>/ night</span></div>
+                            <button class="book-now-btn" onclick="showBookingModal('Deluxe Plus Suite', 750)">Book Now <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Suite Upgrade Section -->
+        <section class="upgrade-section">
+            <h2>suite <span class="text-gold">privileges</span></h2>
+            <div class="upgrade-grid">
+                <div class="upgrade-item">
+                    <i class="fas fa-champagne-glasses"></i>
+                    <h4>Welcome Champagne</h4>
+                    <p>Complimentary bottle of Dom Pérignon for all suite bookings</p>
+                </div>
+                <div class="upgrade-item">
+                    <i class="fas fa-clock"></i>
+                    <h4>Late Check-out</h4>
+                    <p>4pm check-out and early check-in subject to availability</p>
+                </div>
+                <div class="upgrade-item">
+                    <i class="fas fa-spa"></i>
+                    <h4>Spa Credit</h4>
+                    <p>$100 spa credit for treatments during your stay</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Room Comparison -->
+        <section class="comparison-section">
+            <h2>compare <span class="text-gold">categories</span></h2>
+            <div class="comparison-table">
+                <div class="comparison-col">
+                    <h4>Standard</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> City/Garden view</li>
+                        <li><i class="fas fa-check"></i> Marble bathroom</li>
+                        <li><i class="fas fa-check"></i> 35-40m²</li>
+                        <li><i class="fas fa-check"></i> Smart TV</li>
+                    </ul>
+                </div>
+                <div class="comparison-col">
+                    <h4>Deluxe</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Panoramic views</li>
+                        <li><i class="fas fa-check"></i> Walk-in closet</li>
+                        <li><i class="fas fa-check"></i> 45-55m²</li>
+                        <li><i class="fas fa-check"></i> Rainfall shower</li>
+                    </ul>
+                </div>
+                <div class="comparison-col">
+                    <h4>Executive</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Separate living</li>
+                        <li><i class="fas fa-check"></i> Lounge access</li>
+                        <li><i class="fas fa-check"></i> 60-75m²</li>
+                        <li><i class="fas fa-check"></i> Jacuzzi tub</li>
+                    </ul>
+                </div>
+                <div class="comparison-col">
+                    <h4>Presidential</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Private terrace</li>
+                        <li><i class="fas fa-check"></i> Butler service</li>
+                        <li><i class="fas fa-check"></i> 100-150m²</li>
+                        <li><i class="fas fa-check"></i> Private jacuzzi</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>NUVORIA</h4>
+                    <p>since 2025 · timeless luxury</p>
+                </div>
+                <div>
+                    <h4>rooms</h4>
+                    <a href="#">Standard</a>
+                    <a href="#">Deluxe</a>
+                    <a href="#">Executive</a>
+                    <a href="#">Presidential</a>
+                </div>
+                <div>
+                    <h4>legal</h4>
+                    <a href="#">privacy</a>
+                    <a href="#">terms</a>
+                </div>
+                <div>
+                    <h4>follow</h4>
+                    <div class="social">
+                        <i class="fab fa-instagram"></i>
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">© <span id="currentYear"></span> NUVORIA hotels. all rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <h2><i class="fas fa-check-circle" style="color: #C6A75E;"></i> almost there</h2>
+            <p id="modalRoomDetails">You're about to book the</p>
+            <div style="background: white; padding: 1rem; border-radius: 20px; margin: 1.5rem 0;">
+                <p><i class="fas fa-calendar" style="color: #C6A75E;"></i> Please complete your booking on the next page</p>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn" onclick="redirectToBooking()">continue to booking</button>
+                <button class="btn-small" onclick="document.getElementById('bookingModal').classList.remove('active')">close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Sticky navbar
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('sticky', window.scrollY > 20);
+            });
+
+            // Mobile hamburger menu
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            if (hamburger) {
+                hamburger.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                });
+            }
+
+            // Dynamic footer year
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            // Room filtering
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const roomCards = document.querySelectorAll('.room-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    button.classList.add('active');
+
+                    const filterValue = button.getAttribute('data-filter');
+
+                    roomCards.forEach(card => {
+                        if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                            card.style.display = 'block';
+                            // Re-trigger animation
+                            card.style.animation = 'none';
+                            card.offsetHeight;
+                            card.style.animation = 'fadeInUp 0.8s forwards';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Close modal when clicking outside
+            const modal = document.getElementById('bookingModal');
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        })();
+
+        // Function to show booking modal
+        function showBookingModal(roomName, price) {
+            const modal = document.getElementById('bookingModal');
+            const modalDetails = document.getElementById('modalRoomDetails');
+            modalDetails.innerHTML = `You're about to book the <strong style="color: #C6A75E;">${roomName}</strong> at $${price}/night.`;
+            modal.classList.add('active');
+        }
+
+        // Redirect to booking page (simulated)
+        function redirectToBooking() {
+            alert('In the full site, you would be redirected to booking.html with pre-filled room details.');
+            document.getElementById('bookingModal').classList.remove('active');
+            // In a real implementation, you would do: window.location.href = 'booking.html?room=' + encodeURIComponent(roomName);
+        }
+    </script>
+</body>
+</html>

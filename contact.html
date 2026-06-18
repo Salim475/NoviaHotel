@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUVORIA | contact & reservations</title>
+    <!-- Font Awesome (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== RESET & GLOBAL (Royal Luxury palette) ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
+        body { background-color: #F8F5F0; color: #2B2B2B; line-height: 1.6; }
+        h1, h2, h3 { font-weight: 300; letter-spacing: 0.5px; }
+        h2 { font-size: 2.5rem; margin-bottom: 2rem; border-left: 6px solid #C6A75E; padding-left: 1.5rem; }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+        .btn {
+            display: inline-block; background: #C6A75E; color: #0B1C2D; padding: 1rem 2.5rem;
+            font-weight: 600; border: none; cursor: pointer; transition: all 0.3s; letter-spacing: 1px;
+            border-radius: 50px; box-shadow: 0 4px 12px rgba(198,167,94,0.3);
+        }
+        .btn:hover { background: #E0C27A; transform: translateY(-2px); box-shadow: 0 12px 24px rgba(198,167,94,0.4); }
+        .btn-small {
+            background: #0B1C2D; color: #F8F5F0; padding: 0.7rem 1.8rem; border-radius: 40px;
+            font-weight: 500; transition: all 0.3s; display: inline-block; border: none; cursor: pointer;
+        }
+        .btn-small:hover { background: #C6A75E; color: #0B1C2D; transform: translateX(5px); }
+        .section-padding { padding: 5rem 0; }
+        .text-gold { color: #C6A75E; }
+        
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; background: #0B1C2D; color: #F8F5F0;
+            padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: all 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .navbar.sticky { padding: 0.5rem 2rem; background: rgba(11,28,45,0.98); backdrop-filter: blur(4px); }
+        .logo { font-size: 2rem; font-weight: 300; letter-spacing: 4px; }
+        .logo span { color: #C6A75E; font-weight: 500; }
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-links a { font-size: 1rem; font-weight: 400; transition: color 0.2s; }
+        .nav-links a:hover { color: #C6A75E; }
+        .nav-links .active { color: #C6A75E; border-bottom: 2px solid #C6A75E; }
+        .hamburger { display: none; font-size: 2rem; cursor: pointer; color: #C6A75E; }
+        
+        /* ===== PAGE HEADER ===== */
+        .page-header {
+            margin-top: 80px;
+            background: linear-gradient(rgba(11,28,45,0.85), rgba(11,28,45,0.85)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #F8F5F0;
+        }
+        .page-header h1 { font-size: 4rem; font-weight: 300; animation: fadeInDown 1s; }
+        .page-header h1 span { color: #C6A75E; font-weight: 400; }
+        .page-header p { font-size: 1.3rem; margin-top: 1rem; opacity: 0.9; }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* ===== CONTACT GRID ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            margin: 4rem 0;
+        }
+        
+        /* Contact Info Cards */
+        .contact-info {
+            background: white;
+            border-radius: 40px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+        }
+        
+        .info-card {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(198,167,94,0.2);
+            transition: transform 0.3s;
+        }
+        
+        .info-card:hover {
+            transform: translateX(10px);
+        }
+        
+        .info-card:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            background: #F8F5F0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #C6A75E;
+            transition: all 0.3s;
+        }
+        
+        .info-card:hover .info-icon {
+            background: #C6A75E;
+            color: #0B1C2D;
+            transform: scale(1.1);
+        }
+        
+        .info-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #0B1C2D;
+        }
+        
+        .info-content p {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .info-content a {
+            color: #C6A75E;
+            transition: color 0.2s;
+        }
+        
+        .info-content a:hover {
+            color: #E0C27A;
+        }
+        
+        /* Social Links */
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: #F8F5F0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #C6A75E;
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            background: #C6A75E;
+            color: #0B1C2D;
+            transform: translateY(-5px);
+        }
+        
+        /* Contact Form */
+        .contact-form-container {
+            background: white;
+            border-radius: 40px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+        }
+        
+        .form-header {
+            margin-bottom: 2.5rem;
+        }
+        
+        .form-header h3 {
+            font-size: 2rem;
+            color: #0B1C2D;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-header p {
+            color: #666;
+        }
+        
+        .form-group {
+            margin-bottom: 2rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            border: 2px solid #F8F5F0;
+            background: #F8F5F0;
+            border-radius: 30px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            outline: none;
+        }
+        
+        .form-input:focus {
+            border-color: #C6A75E;
+            background: white;
+        }
+        
+        .form-input.error {
+            border-color: #dc3545;
+            background: #fff8f8;
+        }
+        
+        textarea.form-input {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        .error-message {
+            color: #dc3545;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            margin-left: 1.5rem;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 2rem 0;
+        }
+        
+        .form-checkbox input {
+            width: 20px;
+            height: 20px;
+            accent-color: #C6A75E;
+        }
+        
+        /* ===== BRANCH CONTACTS SECTION ===== */
+        .branch-contacts {
+            margin: 6rem 0;
+        }
+        
+        .branch-contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .branch-contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+        
+        .branch-contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(198,167,94,0.15);
+        }
+        
+        .branch-contact-card i {
+            font-size: 2.5rem;
+            color: #C6A75E;
+            margin-bottom: 1rem;
+        }
+        
+        .branch-contact-card h4 {
+            font-size: 1.3rem;
+            color: #0B1C2D;
+            margin-bottom: 1rem;
+        }
+        
+        .branch-contact-card p {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        
+        .branch-contact-card .phone {
+            color: #C6A75E;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+        
+        /* ===== MAP SECTION ===== */
+        .map-section {
+            margin: 6rem 0;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .map-placeholder {
+            height: 450px;
+            background: #0B1C2D;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #F8F5F0;
+        }
+        
+        .map-overlay {
+            text-align: center;
+            z-index: 2;
+        }
+        
+        .map-overlay i {
+            font-size: 4rem;
+            color: #C6A75E;
+            margin-bottom: 1rem;
+        }
+        
+        .map-overlay p {
+            font-size: 1.2rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .map-placeholder::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1569336415962-a4bd9f69c07b?w=1600');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3;
+        }
+        
+        /* ===== FAQ SECTION ===== */
+        .faq-section {
+            background: white;
+            border-radius: 60px;
+            padding: 5rem;
+            margin: 6rem 0;
+        }
+        
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .faq-item {
+            padding: 2rem;
+            background: #F8F5F0;
+            border-radius: 30px;
+            transition: all 0.3s;
+        }
+        
+        .faq-item:hover {
+            transform: translateX(10px);
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(198,167,94,0.1);
+        }
+        
+        .faq-item h4 {
+            font-size: 1.3rem;
+            color: #0B1C2D;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .faq-item h4 i {
+            color: #C6A75E;
+            font-size: 1.2rem;
+        }
+        
+        .faq-item p {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        /* ===== SUCCESS MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(11,28,45,0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: #F8F5F0;
+            padding: 4rem;
+            border-radius: 60px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            border-left: 12px solid #C6A75E;
+            animation: slideUp 0.4s;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-content i {
+            font-size: 5rem;
+            color: #C6A75E;
+            margin-bottom: 2rem;
+        }
+        
+        .modal-content h2 {
+            border-left: none;
+            padding-left: 0;
+            margin-bottom: 1rem;
+        }
+        
+        .modal-content p {
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: #0B1C2D;
+            color: #F8F5F0;
+            padding: 4rem 0 2rem;
+            margin-top: 5rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+            gap: 3rem;
+        }
+        
+        .footer-grid a {
+            display: block;
+            margin: 0.5rem 0;
+            color: #ccc;
+            transition: 0.2s;
+        }
+        
+        .footer-grid a:hover {
+            color: #C6A75E;
+        }
+        
+        .social i {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: #C6A75E;
+            transition: 0.3s;
+        }
+        
+        .social i:hover {
+            transform: translateY(-3px);
+            color: #E0C27A;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            color: #888;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1000px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .branch-contacts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #0B1C2D;
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+            .nav-links.active { display: flex; }
+            .hamburger { display: block; }
+            
+            .page-header h1 { font-size: 3rem; }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .faq-section {
+                padding: 3rem 2rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .container { padding: 0 1rem; }
+            h2 { font-size: 2rem; }
+            
+            .contact-info,
+            .contact-form-container {
+                padding: 2rem;
+            }
+            
+            .branch-contacts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .info-icon {
+                margin: 0 auto;
+            }
+            
+            .modal-content {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">NUVORIA<span>.</span></div>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="branches.html">Branches</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html" class="active">Contact</a>
+            <a href="booking.html" class="btn-small" style="background:#C6A75E; color:#0B1C2D;">Book now</a>
+        </div>
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>get in <span>touch</span></h1>
+            <p>we're here to make your experience exceptional</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Contact Grid: Info + Form -->
+        <div class="contact-grid">
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>24/7 Concierge</h3>
+                        <p>Global Reservations</p>
+                        <p><a href="tel:+41441234567">+41 44 123 4567</a></p>
+                        <p style="margin-top: 0.5rem;">Toll-free (US/CA):</p>
+                        <p><a href="tel:+18885551234">+1 888 555 1234</a></p>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Email</h3>
+                        <p>General Inquiries</p>
+                        <p><a href="mailto:hello@nuvoria.com">hello@nuvoria.com</a></p>
+                        <p style="margin-top: 0.5rem;">Events & Weddings</p>
+                        <p><a href="mailto:events@nuvoria.com">events@nuvoria.com</a></p>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Corporate Office</h3>
+                        <p>NUVORIA Hospitality Group</p>
+                        <p>Quai du Mont-Blanc 11</p>
+                        <p>1201 Geneva, Switzerland</p>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="contact-form-container">
+                <div class="form-header">
+                    <h3>send us a message</h3>
+                    <p>We'll respond within 2 hours during business hours</p>
+                </div>
+                
+                <form id="contactForm" onsubmit="return validateForm(event)">
+                    <div class="form-group">
+                        <input type="text" class="form-input" id="fullName" placeholder="Your full name *">
+                        <div class="error-message" id="nameError">Please enter your full name</div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="email" class="form-input" id="email" placeholder="Email address *">
+                            <div class="error-message" id="emailError">Valid email required</div>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" class="form-input" id="phone" placeholder="Phone number">
+                            <div class="error-message" id="phoneError">Please enter a valid phone number</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <select class="form-input" id="inquiryType">
+                            <option value="" disabled selected>Select inquiry type</option>
+                            <option value="reservations">Reservations</option>
+                            <option value="events">Events & Weddings</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="careers">Careers</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <textarea class="form-input" id="message" placeholder="Your message *" rows="5"></textarea>
+                        <div class="error-message" id="messageError">Please enter your message</div>
+                    </div>
+                    
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="newsletter" checked>
+                        <label for="newsletter">Subscribe to our newsletter for exclusive offers</label>
+                    </div>
+                    
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="privacy">
+                        <label for="privacy">I agree to the <a href="#" style="color: #C6A75E;">privacy policy</a> *</label>
+                        <div class="error-message" id="privacyError">You must accept the privacy policy</div>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%;">send message <i class="fas fa-paper-plane" style="margin-left: 0.5rem;"></i></button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Branch Contacts -->
+        <section class="branch-contacts">
+            <h2>contact a <span class="text-gold">branch</span> directly</h2>
+            <div class="branch-contacts-grid">
+                <div class="branch-contact-card">
+                    <i class="fas fa-crown"></i>
+                    <h4>Geneva</h4>
+                    <p>Quai du Mont-Blanc 11</p>
+                    <p>1201 Geneva</p>
+                    <p class="phone">+41 22 123 4567</p>
+                </div>
+                
+                <div class="branch-contact-card">
+                    <i class="fas fa-leaf"></i>
+                    <h4>Kyoto</h4>
+                    <p>349 Masuyacho, Higashiyama</p>
+                    <p>Kyoto 605-0826</p>
+                    <p class="phone">+81 75 123 4567</p>
+                </div>
+                
+                <div class="branch-contact-card">
+                    <i class="fas fa-mountain"></i>
+                    <h4>Aspen</h4>
+                    <p>315 E Dean St</p>
+                    <p>Aspen, CO 81611</p>
+                    <p class="phone">+1 970 123 4567</p>
+                </div>
+                
+                <div class="branch-contact-card">
+                    <i class="fas fa-star"></i>
+                    <h4>Dubai</h4>
+                    <p>Palm Jumeirah, Trunk</p>
+                    <p>Dubai 12345</p>
+                    <p class="phone">+971 4 123 4567</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Map Section -->
+        <section class="map-section">
+            <div class="map-placeholder">
+                <div class="map-overlay">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3 style="font-size: 2rem; margin-bottom: 1rem;">find us globally</h3>
+                    <p>12 luxury locations across 4 continents. Click to view interactive map.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <h2>frequently asked <span class="text-gold">questions</span></h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4><i class="fas fa-clock"></i> What are your check-in times?</h4>
+                    <p>Check-in is from 3:00 PM, and check-out is until 12:00 PM. Early check-in and late check-out can be arranged subject to availability.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4><i class="fas fa-plane"></i> Do you offer airport transfers?</h4>
+                    <p>Yes, we provide luxury airport transfers with our fleet of Mercedes, BMW, or Rolls-Royce vehicles. Please book 24 hours in advance.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4><i class="fas fa-child"></i> Are children welcome?</h4>
+                    <p>Absolutely. We offer special amenities for families, including kids' clubs, babysitting services, and family suites.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4><i class="fas fa-dog"></i> Is the hotel pet-friendly?</h4>
+                    <p>Yes, we welcome well-behaved pets at most branches. Please inform us in advance so we can prepare pet amenities.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4><i class="fas fa-glass-cheers"></i> Can I host events?</h4>
+                    <p>Our branches feature elegant ballrooms and meeting spaces. Contact our events team for personalized planning.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4><i class="fas fa-credit-card"></i> What payment methods?</h4>
+                    <p>We accept all major credit cards, bank transfers, and digital wallets. For suite bookings, a deposit is required.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>NUVORIA</h4>
+                    <p>since 2025 · timeless luxury</p>
+                </div>
+                <div>
+                    <h4>contact</h4>
+                    <a href="#">FAQs</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                </div>
+                <div>
+                    <h4>legal</h4>
+                    <a href="#">privacy</a>
+                    <a href="#">terms</a>
+                </div>
+                <div>
+                    <h4>follow</h4>
+                    <div class="social">
+                        <i class="fab fa-instagram"></i>
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">© <span id="currentYear"></span> NUVORIA hotels. all rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <i class="fas fa-check-circle"></i>
+            <h2>thank you</h2>
+            <p>Your message has been sent. Our concierge team will respond within 2 hours.</p>
+            <button class="btn" onclick="closeModal()">close</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Sticky navbar
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('sticky', window.scrollY > 20);
+            });
+
+            // Mobile hamburger menu
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            if (hamburger) {
+                hamburger.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                });
+            }
+
+            // Dynamic footer year
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            // Form validation
+            window.validateForm = function(event) {
+                event.preventDefault();
+                
+                // Reset error states
+                document.querySelectorAll('.form-input').forEach(input => {
+                    input.classList.remove('error');
+                });
+                document.querySelectorAll('.error-message').forEach(msg => {
+                    msg.classList.remove('show');
+                });
+                
+                let isValid = true;
+                
+                // Validate full name
+                const name = document.getElementById('fullName');
+                if (!name.value.trim()) {
+                    name.classList.add('error');
+                    document.getElementById('nameError').classList.add('show');
+                    isValid = false;
+                }
+                
+                // Validate email
+                const email = document.getElementById('email');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!email.value.trim() || !emailRegex.test(email.value)) {
+                    email.classList.add('error');
+                    document.getElementById('emailError').classList.add('show');
+                    isValid = false;
+                }
+                
+                // Validate phone (optional but if entered, must be valid)
+                const phone = document.getElementById('phone');
+                if (phone.value.trim()) {
+                    const phoneRegex = /^[\d\s\-+()]{10,}$/;
+                    if (!phoneRegex.test(phone.value.replace(/\s/g, ''))) {
+                        phone.classList.add('error');
+                        document.getElementById('phoneError').classList.add('show');
+                        isValid = false;
+                    }
+                }
+                
+                // Validate message
+                const message = document.getElementById('message');
+                if (!message.value.trim()) {
+                    message.classList.add('error');
+                    document.getElementById('messageError').classList.add('show');
+                    isValid = false;
+                }
+                
+                // Validate privacy policy
+                const privacy = document.getElementById('privacy');
+                if (!privacy.checked) {
+                    document.getElementById('privacyError').classList.add('show');
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    // Show success modal
+                    document.getElementById('successModal').classList.add('active');
+                    document.getElementById('contactForm').reset();
+                }
+                
+                return false;
+            };
+            
+            window.closeModal = function() {
+                document.getElementById('successModal').classList.remove('active');
+            };
+            
+            // Close modal when clicking outside
+            const modal = document.getElementById('successModal');
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+            
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const id = this.getAttribute('href');
+                    if (id === '#') return;
+                    const el = document.querySelector(id);
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
